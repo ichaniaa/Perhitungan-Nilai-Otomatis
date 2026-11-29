@@ -1,6 +1,55 @@
 // Mengimpor readline-sync untuk input langsung di terminal
 import * as readlineSync from "readline-sync";
 
+// Struktur data untuk menyimpan informasi siswa
+interface Siswa {
+    id: string;
+    nis: string;
+    nama: string;
+    kelas: string;
+    ipa: number;
+    mtk: number;
+    ips: number;
+    tugas: number;
+    total: number;
+    rata: number;
+    status: string;
+    catatan: string;
+}
+// Data awal (seed) 5 siswa
+const daftarSiswa: Siswa[] = [
+    {
+        id: "S001", nis: "1001", nama: "Andi",
+        kelas: "1A", ipa: 80, mtk: 85, ips: 90,
+        tugas: 85, total: 0, rata: 0,
+        status: "Belum dihitung", catatan: "-"
+    },
+    {
+        id: "S002", nis: "1002", nama: "Budi",
+        kelas: "1A", ipa: 75, mtk: 80, ips: 85,
+        tugas: 80, total: 0, rata: 0,
+        status: "Belum dihitung", catatan: "-"
+    },
+    {
+        id: "S003", nis: "1003", nama: "Citra",
+        kelas: "1B", ipa: 90, mtk: 95, ips: 85,
+        tugas: 90, total: 0, rata: 0,
+        status: "Belum dihitung", catatan: "-"
+    },
+    {
+        id: "S004", nis: "1004", nama: "Dina",
+        kelas: "1B", ipa: 70, mtk: 75, ips: 80,
+        tugas: 75, total: 0, rata: 0,
+        status: "Belum dihitung", catatan: "-"
+    },
+    {
+        id: "S005", nis: "1005", nama: "Eko",
+        kelas: "1C", ipa: 85, mtk: 90, ips: 80,
+        tugas: 85, total: 0, rata: 0,
+        status: "Belum dihitung", catatan: "-"
+    }
+];
+
 // Nilai KKM tetap (konstanta)
 const KKM: number = 85;
 
