@@ -1,5 +1,5 @@
 // Mengimpor readline-sync untuk input langsung di terminal
-import * as readlineSync from "readline-sync";
+const readlineSync = require("readline-sync");
 
 // Nilai KKM tetap (konstanta)
 const KKM: number = 85;
@@ -194,7 +194,7 @@ function tampilkanSemua(): void {
   // Cetak seluruh data menggunakan perulangan for
   for (let i: number = 0; i < daftarId.length; i++) {
     console.log(
-      `${i + 1}. ID: ${daftarId[i]} | NIS: ${daftarNis[i]} | Kelas: ${daftarKelas[i]} | Total: ${daftarTotal[i]} | Bonus Tugas: ${daftarTugas[i]} | Rata-rata: ${daftarRata[i].toFixed(2)} | ${daftarStatus[i]}`
+      `${i + 1}. ID: ${daftarId[i]} | NIS: ${daftarNis[i]} | Kelas: ${daftarKelas[i]} | Total: ${daftarTotal[i]} | Bonus Tugas: ${daftarTugas[i]} | Rata-rata: ${daftarRata[i]?.toFixed(2) ?? "0.00"} | ${daftarStatus[i]}`
     );
   }
 }
@@ -214,7 +214,7 @@ function detailById(): void {
 
   // Cari posisi ID di array
   for (let i: number = 0; i < daftarId.length; i++) {
-    if (daftarId[i].toUpperCase() === cariId) {
+    if (daftarId[i]?.toUpperCase() === cariId) {
       indeksDitemukan = i;
     }
   }
@@ -229,7 +229,7 @@ function detailById(): void {
     console.log(`IPS           : ${daftarIps[indeksDitemukan]}`);
     console.log(`Total (3 Mapel) : ${daftarTotal[indeksDitemukan]}`);
     console.log(`Tugas (Bonus) : ${daftarTugas[indeksDitemukan]}`);
-    console.log(`Rata-rata Akhir: ${daftarRata[indeksDitemukan].toFixed(2)}`);
+    console.log(`Rata-rata Akhir: ${(daftarRata[indeksDitemukan] ?? 0).toFixed(2)}`);
     console.log(`Predikat      : ${daftarStatus[indeksDitemukan]}`);
     console.log(`Catatan       : ${daftarCatatan[indeksDitemukan]}`);
   } else {
@@ -251,7 +251,7 @@ function ubahData(): void {
   let idx: number = -1;
 
   for (let i: number = 0; i < daftarId.length; i++) {
-    if (daftarId[i].toUpperCase() === cariId) {
+    if (daftarId[i]?.toUpperCase() === cariId) {
       idx = i;
     }
   }
@@ -327,7 +327,7 @@ function hapusData(): void {
   let idx: number = -1;
 
   for (let i: number = 0; i < daftarId.length; i++) {
-    if (daftarId[i].toUpperCase() === cariId) {
+    if (daftarId[i]?.toUpperCase() === cariId) {
       idx = i;
     }
   }
@@ -385,9 +385,9 @@ function cariDanFilter(): void {
   // Periksa tiap data menggunakan perulangan for
   for (let i: number = 0; i < daftarId.length; i++) {
     const cocokKata: boolean =
-      daftarId[i].toLowerCase().includes(kataKunci) ||
-      daftarNis[i].toLowerCase().includes(kataKunci) ||
-      daftarStatus[i].toLowerCase().includes(kataKunci);
+      (daftarId[i]?.toLowerCase().includes(kataKunci) ?? false) ||
+      (daftarNis[i]?.toLowerCase().includes(kataKunci) ?? false) ||
+      (daftarStatus[i]?.toLowerCase().includes(kataKunci) ?? false);
 
     const cocokKelas: boolean =
       filterKelas === "SEMUA" || daftarKelas[i] === filterKelas;
@@ -395,7 +395,7 @@ function cariDanFilter(): void {
     if (cocokKata && cocokKelas) {
       jumlahCocok += 1;
       console.log(
-        `${jumlahCocok}. ID: ${daftarId[i]} | NIS: ${daftarNis[i]} | Kelas: ${daftarKelas[i]} | Rata-rata: ${daftarRata[i].toFixed(2)} | ${daftarStatus[i]}`
+        `${jumlahCocok}. ID: ${daftarId[i]} | NIS: ${daftarNis[i]} | Kelas: ${daftarKelas[i]} | Rata-rata: ${daftarRata[i]?.toFixed(2) ?? "-"} | ${daftarStatus[i]}`
       );
     }
   }
