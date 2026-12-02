@@ -69,6 +69,21 @@ const daftarCatatan: string[] = [];
 // Nomor urut untuk membuat ID unik
 let nomorId: number = 1;
 
+// Memasukkan data awal ke array penyimpanan
+daftarSiswa.forEach((siswa) => {
+    daftarId.push(siswa.id);
+    daftarNis.push(siswa.nis);
+    daftarKelas.push(siswa.kelas);
+    daftarIpa.push(siswa.ipa);
+    daftarMtk.push(siswa.mtk);
+    daftarIps.push(siswa.ips);
+    daftarTugas.push(siswa.tugas);
+    daftarTotal.push(siswa.total);
+    daftarRata.push(siswa.rata);
+    daftarStatus.push(siswa.status);
+    daftarCatatan.push(siswa.catatan);
+});
+
 // Fungsi untuk meminta teks agar tidak kosong
 function inputTeksTidakKosong(pesan: string): string {
   // Menyimpan input teks sementara
