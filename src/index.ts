@@ -53,3 +53,22 @@ function handleTambahData(): void {
 
 // Menjalankan fungsi tambah data sebagai pengujian menu 1
 handleTambahData();
+// ==========================================
+// KONTRIBUSI: FAHRANI FEYZA SETIAWAN (Progress 4)
+// Fitur Read: Tampilkan Data & Validasi Data Kosong
+// ==========================================
+
+function handleMenuRead(): void {
+    console.log("\n--- DAFTAR SELURUH DATA SISWA ---");
+
+    // 1. Pengecekan kondisi jika data siswa masih kosong
+    if (daftarSiswa.length === 0) {
+        console.log(">> Peringatan: Data siswa masih kosong!");
+        return;
+    }
+
+    // 2. Menampilkan seluruh data menggunakan perulangan
+    daftarSiswa.forEach((siswa, index) => {
+        console.log(`${index + 1}. NIS: ${siswa.nis} | Nama: ${siswa.nama} | Rata-rata: ${siswa.rataRata}`);
+    });
+}
