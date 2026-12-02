@@ -248,40 +248,41 @@ function tampilkanSemua(): void {
   }
 }
 
-// 3. Tampilkan detail satu data berdasarkan ID
+// 3. Tampilkan detail satu data berdasarkan ID menggunakan findIndex()
 function detailById(): void {
   console.log("\n--- DETAIL DATA BERDASARKAN ID ---");
 
-  // Cek jika data kosong
+  // Cek apakah data siswa masih kosong
   if (daftarId.length === 0) {
     console.log("Data masih kosong.");
     return;
   }
 
+  // Ambil input ID lalu ubah ke huruf kapital agar pencarian tidak sensitif huruf besar/kecil
   const cariId: string = inputTeksTidakKosong("Masukkan ID: ").toUpperCase();
-  let indeksDitemukan: number = -1;
 
-  // Cari posisi ID di array
-  for (let i: number = 0; i < daftarId.length; i++) {
-    if (daftarId[i]?.toUpperCase() === cariId) {
-      indeksDitemukan = i;
-    }
-  }
+  // Cari indeks data di array daftarId menggunakan findIndex()
+  const indeksDitemukan: number = daftarId.findIndex(
+    (idSiswa: string) => idSiswa.toUpperCase() === cariId
+  );
 
-  // Tampilkan detail jika ketemu
+  // Tampilkan detail lengkap jika ID ditemukan (indeks bukan -1)
   if (indeksDitemukan !== -1) {
-    console.log(`ID            : ${daftarId[indeksDitemukan]}`);
-    console.log(`NIS           : ${daftarNis[indeksDitemukan]}`);
-    console.log(`Kelas         : ${daftarKelas[indeksDitemukan]}`);
-    console.log(`IPA           : ${daftarIpa[indeksDitemukan]}`);
-    console.log(`MTK           : ${daftarMtk[indeksDitemukan]}`);
-    console.log(`IPS           : ${daftarIps[indeksDitemukan]}`);
+    console.log(`ID              : ${daftarId[indeksDitemukan]}`);
+    console.log(`NIS             : ${daftarNis[indeksDitemukan]}`);
+    console.log(`Kelas           : ${daftarKelas[indeksDitemukan]}`);
+    console.log(`IPA             : ${daftarIpa[indeksDitemukan]}`);
+    console.log(`MTK             : ${daftarMtk[indeksDitemukan]}`);
+    console.log(`IPS             : ${daftarIps[indeksDitemukan]}`);
     console.log(`Total (3 Mapel) : ${daftarTotal[indeksDitemukan]}`);
-    console.log(`Tugas (Bonus) : ${daftarTugas[indeksDitemukan]}`);
-    console.log(`Rata-rata Akhir: ${(daftarRata[indeksDitemukan] ?? 0).toFixed(2)}`);
-    console.log(`Predikat      : ${daftarStatus[indeksDitemukan]}`);
-    console.log(`Catatan       : ${daftarCatatan[indeksDitemukan]}`);
+    console.log(`Tugas (Bonus)   : ${daftarTugas[indeksDitemukan]}`);
+    console.log(
+      `Rata-rata Akhir : ${(daftarRata[indeksDitemukan] ?? 0).toFixed(2)}`
+    );
+    console.log(`Predikat        : ${daftarStatus[indeksDitemukan]}`);
+    console.log(`Catatan         : ${daftarCatatan[indeksDitemukan]}`);
   } else {
+    // Tampilkan pesan jika ID tidak ada di array
     console.log("ID tidak ditemukan.");
   }
 }
