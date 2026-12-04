@@ -72,3 +72,26 @@ function handleMenuRead(): void {
         console.log(`${index + 1}. NIS: ${siswa.nis} | Nama: ${siswa.nama} | Rata-rata: ${siswa.rataRata}`);
     });
 }
+function hapusData(nis: string): void {
+    console.log("\n--- HAPUS DATA BERDASARKAN NIS ---");
+
+    // 1. Cek apakah array data masih kosong
+    if (daftarSiswa.length === 0) {
+        console.log(">> Peringatan: Data masih kosong, belum ada yang bisa dihapus.");
+        return;
+    }
+
+    // 2. Cari indeks data berdasarkan NIS
+    const cariNis: string = nis.trim();
+    const indeksDitemukan: number = daftarSiswa.findIndex(
+        (siswa: Siswa) => siswa.nis === cariNis
+    );
+
+    // 3. Hapus objek siswa dari satu array penyimpanan
+    if (indeksDitemukan !== -1) {
+        daftarSiswa.splice(indeksDitemukan, 1);
+        console.log(">> Sukses: Data siswa berhasil dihapus.");
+    } else {
+        console.log(">> Peringatan: NIS tidak ditemukan.");
+    }
+}
