@@ -17,7 +17,7 @@ interface Siswa {
     catatan: string;
 }
 // Data awal (seed) 5 siswa
-const daftarSiswa: Siswa[] = [
+const dataAwalSiswa: Siswa[] = [
     {
         id: "S001", nis: "1001", nama: "Andi",
         kelas: "1A", ipa: 80, mtk: 85, ips: 90,
@@ -65,16 +65,17 @@ function handleTambahData(): void {
 
     // Simulasi data input siswa baru
     const siswaBaru: Siswa = {
+        id: "S006",
         nis: "101",
         nama: "Fahrani",
         kelas: "X",
         ipa: 85,
-        matematika: 90,
+        mtk: 90,
         ips: 88,
-        nilaiTugas: 85,
-        totalNilai: 263,
-        rataRata: 87.6,
-        predikat: "Lulus",
+        tugas: 85,
+        total: 263,
+        rata: 87.6,
+        status: "Lulus",
         catatan: "Tingkatkan Prestasimu"
     };
 
@@ -102,7 +103,7 @@ function handleMenuRead(): void {
 
     // 2. Menampilkan seluruh data menggunakan perulangan
     daftarSiswa.forEach((siswa, index) => {
-        console.log(`${index + 1}. NIS: ${siswa.nis} | Nama: ${siswa.nama} | Rata-rata: ${siswa.rataRata}`);
+        console.log(`${index + 1}. NIS: ${siswa.nis} | Nama: ${siswa.nama} | Rata-rata: ${siswa.rata}`);
     });
 }
 
@@ -364,6 +365,14 @@ function ubahData(): void {
 
   // Tingkat 1: jika ID ditemukan
   if (idx !== -1) {
+    console.log("\n--- DATA SISWA SAAT INI ---");
+    console.log(`ID     : ${daftarId[idx]}`);
+    console.log(`NIS    : ${daftarNis[idx]}`);
+    console.log(`Kelas  : ${daftarKelas[idx]}`);
+    console.log(`IPA    : ${daftarIpa[idx]}`);
+    console.log(`MTK    : ${daftarMtk[idx]}`);
+    console.log(`IPS    : ${daftarIps[idx]}`);
+    console.log(`Tugas  : ${daftarTugas[idx]}`);
     console.log("1. Ubah Kelas\n2. Ubah Nilai & Tugas Bonus");
     const pilihUbah: number = readlineSync.questionInt("Pilih (1/2): ");
 
