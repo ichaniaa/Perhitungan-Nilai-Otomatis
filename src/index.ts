@@ -287,41 +287,74 @@ function detailById(): void {
   }
 }
 
-// 4. Ubah data berdasarkan ID (termasuk jalur nested 3 tingkat)
+// 4. Ubah data berdasarkan ID (menampilkan nilai lama, boleh melewati kolom kosong, dan tetap tervalidasi)
 function ubahData(): void {
   console.log("\n--- UBAH DATA BERDASARKAN ID ---");
 
-  // Cek jika data kosong
+  // Cek jika data masih kosong
   if (daftarId.length === 0) {
     console.log("Data masih kosong.");
     return;
   }
 
+  // Cari indeks data berdasarkan ID (tidak sensitif huruf besar/kecil)
   const cariId: string = inputTeksTidakKosong("Masukkan ID yang ingin diubah: ").toUpperCase();
-  let idx: number = -1;
-
-  for (let i: number = 0; i < daftarId.length; i++) {
-    if (daftarId[i]?.toUpperCase() === cariId) {
-      idx = i;
-    }
-  }
+  const idx: number = daftarId.findIndex(
+    (idSiswa: string) => idSiswa.toUpperCase() === cariId
+  );
 
   // Tingkat 1: jika ID ditemukan
   if (idx !== -1) {
-    console.log("1. Ubah Kelas\n2. Ubah Nilai & Tugas Bonus");
+    // Tampilkan seluruh nilai lama terlebih dahulu
+    console.log("\nData lama saat ini:");
+    console.log(`ID: ${daftarId[idx]} | NIS: ${daftarNis[idx]} | Kelas: ${daftarKelas[idx]}`);
+    console.log(`IPA: ${daftarIpa[idx]} | MTK: ${daftarMtk[idx]} | IPS: ${daftarIps[idx]} | Tugas: ${daftarTugas[idx]}`);
+    console.log(`Total: ${daftarTotal[idx]} | Rata-rata: ${(daftarRata[idx] ?? 0).toFixed(2)} | Status: ${daftarStatus[idx]}`);
+
+    console.log("\n1. Ubah Kelas\n2. Ubah Nilai & Tugas Bonus");
     const pilihUbah: number = readlineSync.questionInt("Pilih (1/2): ");
 
-    // Tingkat 2: switch pilihan ubah
+    // Tingkat 2: seleksi pilihan ubah
     switch (pilihUbah) {
-      case 1:
-        daftarKelas[idx] = inputKelas();
-        console.log("Kelas berhasil diubah.");
+      case 1: {
+        // Kosongkan input untuk mempertahankan kelas lama
+        const inputKls: string = readlineSync
+          .question(`Kelas baru (X/XI/XII, kosongkan untuk pertahankan '${daftarKelas[idx]}'): `)
+          .trim()
+          .toUpperCase();
+
+        if (inputKls === "") {
+          console.log("Kelas tidak diubah (tetap menggunakan nilai lama).");
+        } else if (inputKls === "X" || inputKls === "XI" || inputKls === "XII") {
+          daftarKelas[idx] = inputKls;
+          console.log("Kelas berhasil diubah.");
+        } else {
+          console.log('Peringatan: "Kelas tidak ada". Perubahan kelas dibatalkan.');
+        }
         break;
+      }
       case 2: {
-        const ipaBaru: number = inputNilaiValid("IPA");
-        const mtkBaru: number = inputNilaiValid("Matematika");
-        const ipsBaru: number = inputNilaiValid("IPS");
-        const tugasBaru: number = inputNilaiValid("Tugas (Bonus)");
+        // Fungsi bantu lokal untuk validasi opsional (kosong = pakai nilai lama)
+        const mintaNilaiOpsional = (label: string, nilaiLama: number): number => {
+          while (true) {
+            const raw: string = readlineSync
+              .question(`Nilai ${label} baru (0-100, Enter = tetap ${nilaiLama}): `)
+              .trim();
+            if (raw === "") {
+              return nilaiLama;
+            }
+            const angka: number = Number(raw);
+            if (!Number.isNaN(angka) && angka >= 0 && angka <= 100) {
+              return angka;
+            }
+            console.log('Peringatan: "Nilai tidak valid"');
+          }
+        };
+
+        const ipaBaru: number = mintaNilaiOpsional("IPA", daftarIpa[idx] ?? 0);
+        const mtkBaru: number = mintaNilaiOpsional("Matematika", daftarMtk[idx] ?? 0);
+        const ipsBaru: number = mintaNilaiOpsional("IPS", daftarIps[idx] ?? 0);
+        const tugasBaru: number = mintaNilaiOpsional("Tugas (Bonus)", daftarTugas[idx] ?? 0);
 
         const yakin: string = readlineSync
           .question("Simpan perubahan nilai? (Y/N): ")
@@ -335,6 +368,7 @@ function ubahData(): void {
           daftarIps[idx] = ipsBaru;
           daftarTugas[idx] = tugasBaru;
 
+          // Hitung ulang total, rata-rata, status, dan catatan
           const { total, rataAkhir } = hitungNilaiAkhir(
             ipaBaru,
             mtkBaru,
@@ -367,30 +401,28 @@ function ubahData(): void {
 function hapusData(): void {
   console.log("\n--- HAPUS DATA BERDASARKAN ID ---");
 
-  // Cek jika data kosong
+  // Cek jika array masih kosong
   if (daftarId.length === 0) {
     console.log("Data masih kosong.");
     return;
   }
 
+  // Cari indeks data berdasarkan ID menggunakan findIndex()
   const cariId: string = inputTeksTidakKosong("Masukkan ID yang ingin dihapus: ").toUpperCase();
-  let idx: number = -1;
+  const idx: number = daftarId.findIndex(
+    (idSiswa: string) => idSiswa.toUpperCase() === cariId
+  );
 
-  for (let i: number = 0; i < daftarId.length; i++) {
-    if (daftarId[i]?.toUpperCase() === cariId) {
-      idx = i;
-    }
-  }
-
-  // Jika ID ditemukan, minta konfirmasi Y/N
+  // Jika ID ditemukan, tampilkan info singkat lalu minta konfirmasi Y/N
   if (idx !== -1) {
+    console.log(`Data ditemukan -> ID: ${daftarId[idx]} | NIS: ${daftarNis[idx]} | Kelas: ${daftarKelas[idx]}`);
     const konfirmasi: string = readlineSync
-      .question(`Yakin hapus data ID ${daftarId[idx]}? (Y/N): `)
+      .question("Yakin hapus data ini? (Y/N): ")
       .trim()
       .toUpperCase();
 
     if (konfirmasi === "Y") {
-      // Hapus 1 elemen di posisi idx pada tiap array
+      // Hapus 1 elemen pada posisi idx di seluruh array sejajar
       daftarId.splice(idx, 1);
       daftarNis.splice(idx, 1);
       daftarKelas.splice(idx, 1);
@@ -403,8 +435,10 @@ function hapusData(): void {
       daftarStatus.splice(idx, 1);
       daftarCatatan.splice(idx, 1);
       console.log("Data berhasil dihapus.");
-    } else {
+    } else if (konfirmasi === "N") {
       console.log("Penghapusan dibatalkan.");
+    } else {
+      console.log("Input konfirmasi tidak valid (gunakan Y atau N). Penghapusan dibatalkan.");
     }
   } else {
     console.log("ID tidak ditemukan.");
