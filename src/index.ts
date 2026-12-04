@@ -3,6 +3,23 @@
 // Fitur: Menghubungkan fungsi Create ke Menu Utama & Komentar Blok Kode
 // ==========================================
 
+// @ts-ignore Node.js type definitions are not configured in this project.
+import { readSync } from "fs";
+
+function question(prompt: string): string {
+    console.log(prompt);
+    const input: number[] = [];
+    const byte = new Uint8Array(1);
+
+    while (readSync(0, byte, 0, 1, null) > 0) {
+        if (byte[0] === 10) break;
+        const value = byte[0];
+        if (value !== undefined && value !== 13) input.push(value);
+    }
+
+    return new TextDecoder("utf-8").decode(new Uint8Array(input));
+}
+
 // Struktur data antarmuka untuk entitas siswa
 interface Siswa {
     nis: string;
@@ -72,26 +89,44 @@ function handleMenuRead(): void {
         console.log(`${index + 1}. NIS: ${siswa.nis} | Nama: ${siswa.nama} | Rata-rata: ${siswa.rataRata}`);
     });
 }
-function hapusData(nis: string): void {
-    console.log("\n--- HAPUS DATA BERDASARKAN NIS ---");
+// ==========================================
+// KONTRIBUSI: FAHRANI FEYZA SETIAWAN (Progress 5)
+// Fitur Delete: Hapus data berdasarkan ID dengan konfirmasi (Y/N)
+// ==========================================
 
-    // 1. Cek apakah array data masih kosong
+function hapusData(): void {
+    console.log("\n--- HAPUS DATA BERDASARKAN ID ---");
+
+    // 1. Cek apakah data masih kosong
     if (daftarSiswa.length === 0) {
-        console.log(">> Peringatan: Data masih kosong, belum ada yang bisa dihapus.");
+        console.log(">> Peringatan: Data siswa masih kosong!");
         return;
     }
 
-    // 2. Cari indeks data berdasarkan NIS
-    const cariNis: string = nis.trim();
+    // 2. Minta input ID dari pengguna (dibuat uppercase agar tidak sensitif huruf besar/kecil)
+    const cariId: string = question("Masukkan ID siswa yang ingin dihapus: ").trim().toUpperCase();
+
+    // 3. Cari indeks data menggunakan findIndex
     const indeksDitemukan: number = daftarSiswa.findIndex(
-        (siswa: Siswa) => siswa.nis === cariNis
+        (siswa: Siswa) => siswa.nis.toUpperCase() === cariId
     );
 
-    // 3. Hapus objek siswa dari satu array penyimpanan
+    // 4. Jika ID ditemukan (indeks bukan -1)
     if (indeksDitemukan !== -1) {
-        daftarSiswa.splice(indeksDitemukan, 1);
-        console.log(">> Sukses: Data siswa berhasil dihapus.");
+        console.log(`\nData ditemukan pada ID: ${daftarSiswa[indeksDitemukan]!.nis}`);
+        
+        // Konfirmasi keamanan (Y/N)
+        const konfirmasi: string = question("Apakah Anda yakin ingin menghapus data ini? (Y/N): ").trim().toUpperCase();
+
+        if (konfirmasi === "Y") {
+            // Hapus objek siswa dari array penyimpanan utama
+            daftarSiswa.splice(indeksDitemukan, 1);
+
+            console.log(">> Sukses: Data siswa berhasil dihapus.");
+        } else {
+            console.log(">> Penghapusan data dibatalkan.");
+        }
     } else {
-        console.log(">> Peringatan: NIS tidak ditemukan.");
+        console.log(">> Peringatan: ID tidak ditemukan.");
     }
 }
