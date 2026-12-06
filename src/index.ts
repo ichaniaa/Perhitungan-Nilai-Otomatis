@@ -1,7 +1,5 @@
-// ==========================================
-// KONTRIBUSI: FAHRANI FEYZA SETIAWAN (Commit 3)
-// Fitur: Menghubungkan fungsi Create ke Menu Utama & Komentar Blok Kode
-// ==========================================
+// Mengimpor readline-sync untuk input langsung di terminal
+const readlineSync = require("readline-sync");
 
 // @ts-ignore Node.js type definitions are not configured in this project.
 import { readSync } from "fs";
@@ -22,18 +20,53 @@ function question(prompt: string): string {
 
 // Struktur data antarmuka untuk entitas siswa
 interface Siswa {
+    id: string;
     nis: string;
     nama: string;
     kelas: string;
     ipa: number;
-    matematika: number;
+    mtk: number;
     ips: number;
-    nilaiTugas: number;
-    totalNilai: number;
-    rataRata: number;
-    predikat: string;
+    tugas: number;
+    total: number;
+    rata: number;
+    status: string;
     catatan: string;
 }
+// Data awal (seed) 5 siswa
+const dataAwalSiswa: Siswa[] = [
+    {
+        id: "S001", nis: "1001", nama: "Andi",
+        kelas: "1A", ipa: 80, mtk: 85, ips: 90,
+        tugas: 85, total: 0, rata: 0,
+        status: "Belum dihitung", catatan: "-"
+    },
+    {
+        id: "S002", nis: "1002", nama: "Budi",
+        kelas: "1A", ipa: 75, mtk: 80, ips: 85,
+        tugas: 80, total: 0, rata: 0,
+        status: "Belum dihitung", catatan: "-"
+    },
+    {
+        id: "S003", nis: "1003", nama: "Citra",
+        kelas: "1B", ipa: 90, mtk: 95, ips: 85,
+        tugas: 90, total: 0, rata: 0,
+        status: "Belum dihitung", catatan: "-"
+    },
+    {
+        id: "S004", nis: "1004", nama: "Dina",
+        kelas: "1B", ipa: 70, mtk: 75, ips: 80,
+        tugas: 75, total: 0, rata: 0,
+        status: "Belum dihitung", catatan: "-"
+    },
+    {
+        id: "S005", nis: "1005", nama: "Eko",
+        kelas: "1C", ipa: 85, mtk: 90, ips: 80,
+        tugas: 85, total: 0, rata: 0,
+        status: "Belum dihitung", catatan: "-"
+    }
+];
+
 
 // Inisialisasi array penyimpanan data siswa
 const daftarSiswa: Siswa[] = [];
@@ -49,16 +82,17 @@ function handleTambahData(): void {
 
     // Simulasi data input siswa baru
     const siswaBaru: Siswa = {
+        id: "S006",
         nis: "101",
         nama: "Fahrani",
         kelas: "X",
         ipa: 85,
-        matematika: 90,
+        mtk: 90,
         ips: 88,
-        nilaiTugas: 85,
-        totalNilai: 263,
-        rataRata: 87.6,
-        predikat: "Lulus",
+        tugas: 85,
+        total: 263,
+        rata: 87.6,
+        status: "Lulus",
         catatan: "Tingkatkan Prestasimu"
     };
 
@@ -86,7 +120,7 @@ function handleMenuRead(): void {
 
     // 2. Menampilkan seluruh data menggunakan perulangan
     daftarSiswa.forEach((siswa, index) => {
-        console.log(`${index + 1}. NIS: ${siswa.nis} | Nama: ${siswa.nama} | Rata-rata: ${siswa.rataRata}`);
+        console.log(`${index + 1}. NIS: ${siswa.nis} | Nama: ${siswa.nama} | Rata-rata: ${siswa.rata}`);
     });
 }
 // ==========================================
