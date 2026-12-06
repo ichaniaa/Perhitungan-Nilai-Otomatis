@@ -515,6 +515,8 @@ function cariDanFilter(): void {
     }
   }
 
+  console.log(`\nJumlah hasil ditemukan: ${jumlahCocok}`);
+
   if (jumlahCocok === 0) {
     console.log("Data yang dicari tidak ditemukan.");
   }
