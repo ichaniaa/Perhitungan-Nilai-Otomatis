@@ -451,7 +451,7 @@ function cariDanFilter(): void {
   ).toLowerCase();
 
   const filterKelas: string = readlineSync
-    .question("Filter kelas (X / XI / XII / SEMUA): ")
+    .question("Filter kelas (1A / 1B / 1C / X / XI / XII / SEMUA): ")
     .trim()
     .toUpperCase();
 
@@ -474,6 +474,8 @@ function cariDanFilter(): void {
       );
     }
   }
+
+  console.log(`\nJumlah hasil ditemukan: ${jumlahCocok}`);
 
   if (jumlahCocok === 0) {
     console.log("Data yang dicari tidak ditemukan.");
