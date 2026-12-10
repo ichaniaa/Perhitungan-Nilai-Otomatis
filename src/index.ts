@@ -164,10 +164,3 @@ function hapusData(): void {
         console.log(">> Peringatan: ID tidak ditemukan.");
     }
   }
-
-  console.log(`\nJumlah hasil ditemukan: ${jumlahCocok}`);
-
-  if (jumlahCocok === 0) {
-    console.log("Data yang dicari tidak ditemukan.");
-  }
-}
