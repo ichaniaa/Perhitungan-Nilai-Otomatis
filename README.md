@@ -1,15 +1,7 @@
 # Aplikasi Perhitungan Nilai Ujian Otomatis
 
 ## Deskripsi
-Aplikasi Perhitungan Nilai Ujian Otomatis merupakan aplikasi berbasis Console TypeScript yang digunakan untuk menghitung nilai rata-rata siswa, menentukan status kelulusan atau remedial, serta memberikan predikat penghargaan kepada siswa berdasarkan hasil nilai ujian.
-
-## Anggota Kelompok
-
-| No. | Nama Anggota | NIM | Tugas dan Kontribusi |
-|---|---|---|---|
-| 1. | Icha Rahmania Putri | 263140701111069 | Setup repository, membuat struktur program, menu utama, fitur input data siswa (Create), dan validasi input. |
-| 2. | Dwie arga Ramadiksa Bumi | 263140701111073 | Membuat fitur perhitungan nilai rata-rata, menentukan status lulus atau remedial, dan predikat penghargaan. |
-| 3. | Fahrani Fezya Setiawan | 263140701111002 | Membuat fitur menampilkan data siswa, pengujian program, perbaikan kesalahan, dan dokumentasi README. |
+Aplikasi Perhitungan Nilai Ujian Otomatis merupakan aplikasi berbasis Console TypeScript untuk mengelola data siswa, menghitung total dan rata-rata nilai ujian, menentukan predikat serta status kelulusan, serta melakukan pencarian dan filter data.
 
 ## Teknologi yang Digunakan
 * TypeScript
@@ -24,8 +16,16 @@ Aplikasi Perhitungan Nilai Ujian Otomatis merupakan aplikasi berbasis Console Ty
 4. Jalankan program menggunakan TypeScript.
 
 ## Fitur Aplikasi
-* Input nama dan nilai siswa.
-* Menghitung nilai rata-rata ujian.
-* Menentukan status kelulusan atau remedial.
-* Memberikan predikat penghargaan berdasarkan nilai.
-* Menampilkan hasil perhitungan nilai siswa.
+* Tambah Data Siswa beserta validasi input.
+* Menampilkan Seluruh Data Siswa dan melihat detail berdasarkan ID.
+* Mengubah Data Siswa berdasarkan ID.
+* Menghapus Data Siswa berdasarkan ID dengan konfirmasi keamanan (`Y/N`).
+* Mencari & Memfilter Data berdasarkan kata kunci (ID, NIS, atau Predikat) dan kelas (`X / XI / XII / SEMUA`).
+
+## Pembagian Tugas & Kontribusi Tim
+
+| No. | Nama Anggota | NIM | Tugas dan Kontribusi |
+| :-: | :--- | :--- | :--- |
+| 1 | Icha Rahmania Putri (`@ichaniaa`) | `263140701111069` | Finalisasi kode program, pengecekan semua fitur CRUD dan Search, memastikan program tidak error, pengecekan materi UTS dan materi baru, serta membantu proses *code freeze* di *branch* `main`. |
+| 2 | Dwie Arga Ramadiksa Bumi (`@argaramadiksa-star`) | `263140701111073` | Pengujian dan dokumentasi teknis, menyiapkan 7 *screenshot* pengujian, mengecek *flowchart* final sesuai kode, memastikan semua fitur bisa dijalankan, serta membantu menyiapkan arsip *project* `.zip`. |
+| 3 | Fahrani Feyza Setiawan (`@fahranifeyza`) | `263140707111002` | Mengerjakan BAB III bagian 3.1, 3.2, dan 3.3, memperbarui tabel kontribusi GitHub, melengkapi `README.md`, serta menyusun laporan akhir `.docx`. |
